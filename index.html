@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🌾 FarmerCraft - Seed Ordering System</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:"Poppins",sans-serif; }
+body { background:#f2f7f3; color:#333; }
+
+/* Header */
+header { background:#2e7d32; color:white; padding:15px 30px; display:flex; justify-content:space-between; align-items:center; position:relative; }
+header h1 { font-size:1.8rem; }
+nav a { color:white; text-decoration:none; margin:0 10px; font-weight:500; }
+nav a:hover { text-decoration:underline; }
+.cart-count {
+  background:red; color:white; border-radius:50%; padding:3px 8px; font-size:0.8rem; position:absolute; top:12px; right:15px;
+}
+
+/* Hero Section */
+.hero { background:linear-gradient(to right,#43a047,#66bb6a); color:white; text-align:center; padding:80px 20px; }
+.hero h2 { font-size:2.3rem; }
+.hero .btn { display:inline-block; margin-top:15px; padding:10px 20px; background:#ffeb3b; color:#333; border-radius:25px; text-decoration:none; font-weight:bold; }
+.hero .btn:hover { background:#fff176; }
+
+/* Products */
+.products { padding:50px 20px; text-align:center; }
+.product-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:25px; margin-top:30px; }
+.product-card { background:#fff; width:250px; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.1); padding:15px; transition:0.3s; }
+.product-card:hover { transform:scale(1.03); }
+.product-card img { width:100%; height:160px; border-radius:8px; object-fit:cover; }
+.product-card h3 { margin-top:10px; }
+.btn { display:inline-block; margin-top:10px; padding:8px 16px; background:#2e7d32; color:white; border-radius:20px; cursor:pointer; border:none; text-decoration:none; }
+.btn:hover { background:#388e3c; }
+
+/* Cart */
+.cart { text-align:center; padding:40px 20px; background:#e8f5e9; }
+.cart-item { background:#fff; margin:10px auto; padding:15px; border-radius:8px; width:280px; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+#orderBtn { background:#ff9800; }
+#orderBtn:hover { background:#fb8c00; }
+
+/* Login Popup */
+#loginPopup, #orderPopup {
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.6);
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+}
+.popup-content {
+  background:white; padding:25px; border-radius:10px; width:320px; text-align:center;
+}
+.popup-content input { width:90%; margin:8px 0; padding:8px; border:1px solid #ccc; border-radius:6px; }
+.popup-content button { background:#2e7d32; color:white; padding:10px 20px; border:none; border-radius:20px; cursor:pointer; }
+.popup-content button:hover { background:#388e3c; }
+
+/* Footer */
+footer { background:#2e7d32; color:white; text-align:center; padding:10px; margin-top:20px; }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌾 FarmerCraft</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="javascript:void(0)" onclick="openLogin()">Login</a>
+    <a href="#products">Seeds</a>
+    <a href="#cart">Cart <span class="cart-count" id="cartCount">0</span></a>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <h2>Welcome to FarmerCraft</h2>
+  <p>Order high-quality seeds directly from trusted farms!</p>
+  <a href="#products" class="btn">Shop Now</a>
+</section>
+
+<section id="products" class="products">
+  <h2>🌱 Available Seeds</h2>
+  <div class="product-grid">
+    <div class="product-card">
+      <img src="https://via.placeholder.com/250x160?text=Wheat" alt="Wheat">
+
+      <h3>Wheat Seeds</h3>
+      <p>High yield winter wheat variety.</p>
+      <button class="btn" onclick="addToCart('Wheat Seeds', 150)">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="https://via.placeholder.com/250x160?text=Rice" alt="Rice">
+      <h3>Rice Seeds</h3>
+      <p>Premium Basmati hybrid rice.</p>
+      <button class="btn" onclick="addToCart('Rice Seeds', 180)">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="https://via.placeholder.com/250x160?text=Corn" alt="Corn">
+      <h3>Corn Seeds</h3>
+      <p>Sweet corn hybrid for summer crops.</p>
+      <button class="btn" onclick="addToCart('Corn Seeds', 120)">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="https://via.placeholder.com/250x160?text=Tomato" alt="Tomato">
+      <h3>Tomato Seeds</h3>
+      <p>Organic red tomato seeds.</p>
+      <button class="btn" onclick="addToCart('Tomato Seeds', 90)">Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+<section id="cart" class="cart">
+  <h2>🛒 Your Cart</h2>
+  <div id="cartItems"></div>
+  <h3 id="total">Total: ₹0</h3>
+  <button id="orderBtn" onclick="placeOrder()">Place Order</button>
+</section>
+
+<!-- Login Popup -->
+<div id="loginPopup">
+  <div class="popup-content">
+    <h2>Login</h2>
+    <input type="text" placeholder="Email" id="email">
+    <input type="password" placeholder="Password" id="password">
+    <button onclick="login()">Login</button>
+    <br><br>
+    <button onclick="closeLogin()">Close</button>
+  </div>
+</div>
+
+<!-- Order Popup -->
+<div id="orderPopup">
+  <div class="popup-content">
+    <h2>🎉 Order Successful!</h2>
+    <p>Thank you for ordering from FarmerCraft.</p>
+    <button onclick="closeOrder()">Close</button>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 FarmerCraft | Designed by [Your Name]</p>
+</footer>
+
+<script>
+let cart = [];
+let cartCount = 0;
+
+function addToCart(item, price){
+  cart.push({item, price});
+  cartCount++;
+  document.getElementById("cartCount").innerText = cartCount;
+  alert(item + " added to cart successfully!");
+  displayCart();
+}
+
+function displayCart(){
+  const cartDiv = document.getElementById("cartItems");
+  const totalDiv = document.getElementById("total");
+  cartDiv.innerHTML = "";
+  let total = 0;
+  cart.forEach(c => {
+    total += c.price;
+    cartDiv.innerHTML += `<div class='cart-item'><h3>${c.item}</h3><p>₹${c.price}</p></div>`;
+  });
+  totalDiv.innerText = "Total: ₹" + total;
+}
+
+/* Login Popup */
+function openLogin(){ document.getElementById("loginPopup").style.display = "flex"; }
+function closeLogin(){ document.getElementById("loginPopup").style.display = "none"; }
+function login(){
+  const email = document.getElementById("email").value;
+  const pass = document.getElementById("password").value;
+  if(email && pass){
+    alert("Login Successful! Welcome " + email);
+    closeLogin();
+  } else {
+    alert("Please enter Email and Password");
+  }
+}
+
+/* Order Popup */
+function placeOrder(){
+  if(cart.length === 0){
+    alert("Your cart is empty!");
+    return;
+  }
+  document.getElementById("orderPopup").style.display = "flex";
+  cart = [];
+  cartCount = 0;
+  document.getElementById("cartCount").innerText = cartCount;
+  displayCart();
+}
+function closeOrder(){ document.getElementById("orderPopup").style.display = "none"; }
+</script>
+
+</body>
+</html>
